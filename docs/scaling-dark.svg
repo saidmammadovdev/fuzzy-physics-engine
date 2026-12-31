@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-label="Tick time as the mob count grows" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<rect width="800" height="440" rx="12" fill="#191919"/>
+<text x="40.0" y="40.0" fill="#efefef" font-size="18" text-anchor="start" font-weight="600">Tick time as the mob count grows</text>
+<text x="40.0" y="62.0" fill="#9c9c9c" font-size="13" text-anchor="start" font-weight="400">Median tick duration, lower is better</text>
+<rect x="40" y="82" width="12" height="12" rx="3" fill="#e76624"/>
+<text x="58.0" y="92.0" fill="#9c9c9c" font-size="13" text-anchor="start" font-weight="400">Plugin off</text>
+<rect x="150" y="82" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="168.0" y="92.0" fill="#9c9c9c" font-size="13" text-anchor="start" font-weight="400">Plugin on</text>
+<line x1="80.0" y1="370.0" x2="690.0" y2="370.0" stroke="#474747" stroke-width="1.0" />
+<text x="70.0" y="374.0" fill="#9c9c9c" font-size="12" text-anchor="end" font-weight="400">0</text>
+<line x1="80.0" y1="307.5" x2="690.0" y2="307.5" stroke="#303030" stroke-width="1.0" />
+<text x="70.0" y="311.5" fill="#9c9c9c" font-size="12" text-anchor="end" font-weight="400">5</text>
+<line x1="80.0" y1="245.0" x2="690.0" y2="245.0" stroke="#303030" stroke-width="1.0" />
+<text x="70.0" y="249.0" fill="#9c9c9c" font-size="12" text-anchor="end" font-weight="400">10</text>
+<line x1="80.0" y1="182.5" x2="690.0" y2="182.5" stroke="#303030" stroke-width="1.0" />
+<text x="70.0" y="186.5" fill="#9c9c9c" font-size="12" text-anchor="end" font-weight="400">15</text>
+<line x1="80.0" y1="120.0" x2="690.0" y2="120.0" stroke="#303030" stroke-width="1.0" />
+<text x="70.0" y="124.0" fill="#9c9c9c" font-size="12" text-anchor="end" font-weight="400">20</text>
+<text x="80.0" y="392.0" fill="#9c9c9c" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<text x="232.5" y="392.0" fill="#9c9c9c" font-size="12" text-anchor="middle" font-weight="400">1,000</text>
+<text x="385.0" y="392.0" fill="#9c9c9c" font-size="12" text-anchor="middle" font-weight="400">2,000</text>
+<text x="537.5" y="392.0" fill="#9c9c9c" font-size="12" text-anchor="middle" font-weight="400">3,000</text>
+<text x="690.0" y="392.0" fill="#9c9c9c" font-size="12" text-anchor="middle" font-weight="400">4,000</text>
+<text x="385.0" y="416.0" fill="#9c9c9c" font-size="12" text-anchor="middle" font-weight="400">Zombies spawned 100 blocks from the player</text>
+<text x="70.0" y="110.0" fill="#9c9c9c" font-size="12" text-anchor="end" font-weight="400">ms</text>
+<path d="M156.2,334.6 L232.5,302.1 L385.0,251.0 L690.0,132.4" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="156.2" cy="334.6" r="5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="232.5" cy="302.1" r="5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="385.0" cy="251.0" r="5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="690.0" cy="132.4" r="5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<text x="702.0" y="137.4" fill="#efefef" font-size="14" text-anchor="start" font-weight="600">19.0 ms</text>
+<path d="M156.2,358.2 L232.5,352.5 L385.0,349.9 L690.0,339.6" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="156.2" cy="358.2" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="232.5" cy="352.5" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="385.0" cy="349.9" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="690.0" cy="339.6" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="702.0" y="344.6" fill="#efefef" font-size="14" text-anchor="start" font-weight="600">2.4 ms</text>
+</svg>

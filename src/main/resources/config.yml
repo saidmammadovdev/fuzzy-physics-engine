@@ -1,0 +1,29 @@
+# Fuzzy Physics Engine
+
+# Modulları ayrı-ayrı söndürmək olar.
+modules:
+  inertia: true    # Fuzzy Zone: mərmilər üçün tick atlama + proqnoz
+  dormancy: true   # Dormant Zone: uzaq mob/item/mərmilərin tick-i dayanır
+  catchup: true    # Chunk açılanda soba/bitki/heyvan üçün riyazi hesablama
+
+attention:
+  sharp-radius: 32.0          # bu məsafəyə qədər w = 1.0
+  dormant-radius: 80.0        # bu məsafədən sonra w = 0.0
+  wake-radius: 10.0           # proqnozlaşdırılan mərmi bu məsafədə dərhal tam fizikaya qayıdır
+  rescore-interval-ticks: 10  # mob və item-lərin balı neçə tick-dən bir yenilənir
+
+dormancy:
+  # Bu tiplər heç vaxt yuxuya getmir.
+  exempt-types:
+    - ENDER_DRAGON
+    - WITHER
+
+catchup:
+  max-offline-hours: 24       # bundan artıq keçən vaxt hesablanmır
+  min-offline-seconds: 10     # bundan qısa fasilə üçün hesablama aparılmır
+  budget-millis-per-tick: 2.0 # hər tick catch-up növbəsinə ayrılan maksimum vaxt
+  max-eggs-per-chicken: 16
+
+metrics:
+  # MSPT qənaətini ölçmək üçün sistem bu intervalda 2 saniyəlik söndürülür. 0 = yalnız /fuzzy benchmark ilə.
+  auto-calibrate-minutes: 10

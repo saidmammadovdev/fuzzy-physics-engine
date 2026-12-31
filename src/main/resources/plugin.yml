@@ -1,0 +1,18 @@
+name: FuzzyPhysicsEngine
+version: '${version}'
+main: dev.fuzzyphysics.FuzzyPhysicsPlugin
+api-version: '1.21'
+description: Fuzzy attention, tick-skip prediction and offline catch-up engine
+commands:
+  fuzzy:
+    description: Fuzzy Physics Engine idarəetməsi
+    usage: /fuzzy <stats|reload|benchmark|stress>
+permissions:
+  fuzzy.stats:
+    description: /fuzzy stats
+    default: op
+  fuzzy.admin:
+    description: /fuzzy reload, benchmark, stress
+    default: op
+    children:
+      fuzzy.stats: true
