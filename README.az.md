@@ -4,14 +4,14 @@
 
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![Paper 1.21.x](https://img.shields.io/badge/Paper-1.21.x-blue)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Lisenziya: MIT](https://img.shields.io/badge/Lisenziya-MIT-green)](LICENSE)
 
-Server vaxtını oyunçuların baxdığı yerə xərcləyən Paper plugini. Hər entity ən yaxın oyunçuya olan məsafəyə görə 0 ilə 1
+Server vaxtını oyunçuların baxdığı yerə xərcləyən Paper plugini. Hər obyekt (mob, əşya, mərmi) ən yaxın oyunçuya olan məsafəyə görə 0 ilə 1
 arasında `w` diqqət balı alır və bu bal ona nə qədər fizika hesablanacağını müəyyən edir.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/scaling-dark.svg">
-  <img alt="4000 uzaq zombi ilə tick: plugin sönülü 19.0 ms, aktiv 2.4 ms" src="docs/scaling-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/scaling-az-dark.svg">
+  <img alt="4000 uzaq zombi ilə tick: plugin sönülü 19,0 ms, aktiv 2,4 ms" src="docs/scaling-az-light.svg" width="100%">
 </picture>
 
 ## İlham mənbəyi: Lütfi Zadə
@@ -19,97 +19,135 @@ arasında `w` diqqət balı alır və bu bal ona nə qədər fizika hesablanaca�
 Layihə məşhur Azərbaycan alimi **Lütfi Zadənin** (1921–2017) qeyri-səlis məntiq nəzəriyyəsindən ilhamlanıb. Klassik məntiqdə
 fikir ya doğrudur, ya yanlış. Zadə 1965-ci ildə mənsubiyyətin 0 ilə 1 arasında istənilən dərəcədə ola biləcəyini təklif etdi.
 
-Minecraft serveri də klassik məntiqlə işləyir: entity ya hesablanır, ya yox. Burada isə "bu entity indi vacibdir" fikri
+Minecraft serveri də klassik məntiqlə işləyir: obyekt ya hesablanır, ya yox. Burada isə "bu obyekt indi vacibdir" fikri
 qeyri-səlisdir və `w` onun doğruluq dərəcəsidir.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/attention-dark.svg">
-  <img alt="Məsafəyə görə w balı" src="docs/attention-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/attention-az-dark.svg">
+  <img alt="Məsafəyə görə w balı" src="docs/attention-az-light.svg" width="100%">
 </picture>
 
 ## Necə işləyir
 
-| Modul | Davranış |
-|---|---|
-| `attention/` | Ən yaxın oyunçuya məsafədən `w` balı: ≤32 → 1.0, 32–80 → 0.9…0.2 (smoothstep), ≥80 → 0.0 |
-| `inertia/` | Fuzzy: mərmi `skipTicks`-dən bir tam hesablanır, qalanı proqnozdur. Dormant: tick tam dayanır |
-| `catchup/` | Chunk bağlananda vaxt və mövqelər PDC-yə yazılır, açılanda məhsul düsturla hesablanır |
-| `metrics/` | MSPT, atlanan tick sayı, A/B ölçülmüş qənaət, catch-up nəticələri |
+| Zona | Məsafə | `w` | Nə baş verir |
+|---|---|---|---|
+| **Kəskin** (Sharp) | 0–32 blok | 1,0 | Hər tick tam fizika |
+| **Qeyri-səlis** (Fuzzy) | 32–80 blok | 0,9 → 0,2 | Mərmilərin yolu proqnozlaşdırılır |
+| **Yatmış** (Dormant) | 80+ blok | 0,0 | Hesablama dayanır |
+
+Mötərizədəki adlar oyundakı `/fuzzy stats` komandasında görünür.
 
 ```mermaid
 flowchart TB
-  E["Entity"] --> D["Ən yaxın oyunçuya<br/>məsafə"] --> W{"w"}
-  W -->|"w = 1.0"| S["<b>Sharp</b><br/>tam vanilla fizikası,<br/>hər tick"]
-  W -->|"0.2 – 0.9"| F["<b>Fuzzy</b><br/>mərminin yolu<br/>proqnozlaşdırılır"]
-  W -->|"w = 0.0"| Z["<b>Dormant</b><br/>tick siyahısından<br/>çıxarılır"]
+  E["Obyekt"] --> D["Ən yaxın oyunçuya<br/>məsafə"] --> W{"w"}
+  W -->|"w = 1,0"| S["<b>Kəskin</b><br/>tam fizika,<br/>hər tick"]
+  W -->|"0,2 – 0,9"| F["<b>Qeyri-səlis</b><br/>mərminin yolu<br/>proqnozlaşdırılır"]
+  W -->|"w = 0,0"| Z["<b>Yatmış</b><br/>hesablama<br/>dayanır"]
   F --> C["yol üzrə bir<br/>toqquşma yoxlaması"] --> S
   Z -->|"oyunçu yaxınlaşır"| S
 ```
 
-## Benchmark
+| Modul | Vəzifəsi |
+|---|---|
+| `attention/` | Məsafəni `w` balına çevirir |
+| `inertia/` | Qeyri-səlis zonada mərmi hər `max(1, round((1 - w) * 10))` tick-dən bir tam hesablanır, arada mövqeyi proqnozlaşdırılır. Şüa yoxlaması onun divardan və ya mobdan keçib getməsinin qarşısını alır. Yatmış zonada hesablama dayanır, amma əşyaların yaşı və mobların yox olması nəzərə alınır |
+| `catchup/` | Chunk bağlananda vaxt və işlək blokların mövqeyi yadda saxlanılır. Açılanda soba, bitki, yumurta və heyvan yaşı keçən vaxta görə bir düsturla hesablanır |
+| `metrics/` | Tick vaxtı, atlanan tick sayı və sistemi söndürüb-yandıraraq ölçülən qənaət |
+
+**Dublikat yoxdur:** yadda saxlanılan vaxt məhsul yaranmazdan əvvəl istifadə olunmuş sayılır, ona görə eyni müddət iki dəfə
+hesablanmır.
+
+## Ölçmə nəticələri
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/loads-dark.svg">
-  <img alt="Yük növünə görə tick vaxtı" src="docs/loads-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/loads-az-dark.svg">
+  <img alt="Yük növünə görə tick vaxtı" src="docs/loads-az-light.svg" width="100%">
 </picture>
 
-| Zombi sayı (100 blokda) | Sönülü, median ms | Aktiv, median ms | Azalma |
+| Zombi sayı (100 blokda) | Sönülü, median (ms) | Aktiv, median (ms) | Azalma |
 |---:|---:|---:|---:|
-| 500 | 2.83 | 0.94 | 67% |
-| 1000 | 5.43 | 1.40 | 74% |
-| 2000 | 9.52 | 1.61 | 83% |
-| 4000 | 19.01 | 2.43 | 87% |
+| 500 | 2,83 | 0,94 | 67% |
+| 1000 | 5,43 | 1,40 | 74% |
+| 2000 | 9,52 | 1,61 | 83% |
+| 4000 | 19,01 | 2,43 | 87% |
 
-Paper 1.21.11, düz dünya, 1 oyunçu, inkişaf kompüteri. Bunlar uzaq entity-lərdən ibarət sintetik yüklərdir, yəni pluginin
-nəzərdə tutulduğu hal. Oyunçuya yaxın entity-lərdə qənaət yoxdur. Öz serverinizi `/fuzzy benchmark` ilə ölçün.
+Paper 1.21.11, düz dünya, 1 oyunçu, inkişaf kompüteri. Bunlar uzaq obyektlərdən ibarət süni yüklərdir, yəni pluginin
+nəzərdə tutulduğu hal. Oyunçuya yaxın obyektlərdə qənaət yoxdur. Öz serverinizi `/fuzzy benchmark` ilə ölçün.
+
+**Dəqiqlik:** müqayisəli testdə proqnozlaşdırılan oxlar adi oxlardan ən çox 0,15 blok fərqlə yerə düşdü.
 
 ## Quraşdırma
 
-`./gradlew build` → `build/libs/FuzzyPhysicsEngine-1.0.0.jar` faylını serverin `plugins/` qovluğuna köçürün. Java 21 lazımdır.
+```bash
+git clone https://github.com/saidmammadovdev/fuzzy-physics-engine.git
+cd fuzzy-physics-engine
+./gradlew build
+```
+
+`build/libs/FuzzyPhysicsEngine-1.0.0.jar` faylını serverin `plugins/` qovluğuna köçürün. Java 21 lazımdır.
+
+| Komanda | İcazə | |
+|---|---|---|
+| `/fuzzy stats` | `fuzzy.stats` | Zonalardakı obyekt sayı, tick vaxtı, son hesablama |
+| `/fuzzy benchmark [saniyə]` | `fuzzy.admin` | Sistem aktiv və sönülü olanda tick vaxtını müqayisə edir |
+| `/fuzzy stress <arrows\|items\|mobs\|clear> [say] [məsafə]` | `fuzzy.admin` | Test yükü yaradır |
+| `/fuzzy reload` | `fuzzy.admin` | Konfiqurasiyanı yeniləyir |
+
+Məsafələr, maksimum oflayn müddət və modulların açarları [`config.yml`](src/main/resources/config.yml) faylındadır.
 
 ## Bilməli olduğunuz məhdudiyyətlər
 
-- 80+ blokda mob farmları dayanır, hətta chunk yüklü olsa da. Lazım deyilsə: `modules.dormancy: false`.
-- Dormant zonada (chunk yüklü ikən) toyuqların yumurta sayğacı da dayanır; catch-up yalnız chunk bağlı olan vaxtı sayır.
-- Fuzzy zonada yalnız mərmilər atlanır. Mob və item-lər orada normal işləyir, əks halda yavaş hərəkət edərdilər.
-- Ender pearl, fireball, firework və Loyalty trident proqnozlaşdırılmır.
-- Tick-i dayandırmaq üçün Paper API-də metod yoxdur, ona görə `PaperTickGate` server daxili `entityTickList`-dən
-  istifadə edir. Uyğunsuz versiyada bu modul söndürülür, catch-up işləməyə davam edir.
-- Soba məhsulu yalnız öz chunk-ındakı hopper/sandığa yazılır (crash zamanı dublikat olmasın deyə).
-- Catch-up `FurnaceSmeltEvent` kimi event-ləri çağırmır. Folia dəstəklənmir.
-- Paper 1.21.11-də yoxlanılıb; digər 1.21.x versiyaları sınanmayıb.
+- Paper 1.21.11-də yoxlanılıb. Digər 1.21.x versiyaları işləməlidir, amma sınanmayıb. Folia dəstəklənmir.
+- Bütün oyunçulardan 80 blokdan uzaqda olan mob farmları dayanır, chunk açıq olsa belə. İşləməsini istəyirsinizsə,
+  `modules.dormancy: false` yazın.
+- Yatmış zonada toyuqların yumurta sayğacı da dayanır. Sonradan hesablama yalnız chunk-ın bağlı olduğu vaxtı əhatə edir.
+- Qeyri-səlis zonada yalnız mərmilər atlanır. Mob və əşyalar orada adi qaydada işləyir, əks halda yavaş hərəkət edərdilər.
+- Ender mirvarisi, od kürəsi, fişəng və Sədaqət (Loyalty) ovsunlu üçdişli nizə proqnozlaşdırılmır.
+- Paper API ayrıca obyektin tick-ini dayandırmağa imkan vermir, ona görə plugin serverin daxili siyahısından istifadə edir.
+  Versiyada bu siyahı yoxdursa, zonalar sönür, oflayn hesablama isə işləməyə davam edir.
+- Sobanın məhsulu yalnız eyni chunk-dakı qıfa (hopper) və sandığa yazılır ki, server çökəndə dublikat yaranmasın.
+- Oflayn hesablama `FurnaceSmeltEvent` kimi hadisələri çağırmır.
 
 ## Stress-test ssenarisi
 
-`./gradlew runServer` test serveri açır (`run/eula.txt`-də EULA-nı özünüz qəbul etməlisiniz). OP olun və açıq sahədə durun.
-Simulation-distance ən azı 8 olmalıdır.
+`./gradlew runServer` test serveri açır (`run/eula.txt` faylında EULA-nı özünüz qəbul etməlisiniz). Operator olun və açıq
+sahədə durun. `simulation-distance` ən azı 8 olmalıdır.
 
-**1. Dormant**
+**1. Yatmış zona**
 ```
 /time set midnight
 /fuzzy stress mobs 2000 100
 /fuzzy stats          → demək olar hamısı Dormant
-/fuzzy benchmark 10   → aktiv / sönülü MSPT müqayisəsi
+/fuzzy benchmark 10   → aktiv və sönülü tick vaxtının müqayisəsi
 /fuzzy stress clear
 ```
 
-**2. Fuzzy (proqnoz)**
+**2. Qeyri-səlis zona**
 ```
 /fuzzy stress arrows 1000 60
-/fuzzy stats          → dərhal: "proqnoz" sıfırdan böyükdür
+/fuzzy stats          → dərhal yazın: "proqnoz" sıfırdan böyükdür
 ```
 
-Oxlar uçuşu bir neçə saniyəyə bitirdiyi üçün `/fuzzy benchmark` burada etibarlı nəticə vermir; o, sabit yük (mob, item) üçündür.
+Oxlar bir neçə saniyəyə yerə düşdüyü üçün `/fuzzy benchmark` burada etibarlı nəticə vermir. O, sabit yük (mob, əşya) üçündür.
 
-**3. Oyanma:** 100 blokda mob yaradın, `/tp` ilə yanına gedin; dərhal hərəkət etməlidirlər.
+**3. Oyanma:** 100 blok uzaqda mob yaradın və `/tp` ilə yanına gedin. Moblar dərhal hərəkət etməlidir.
 
-**4. Offline catch-up və dublikat**
+**4. Oflayn hesablama və dublikat**
 1. Sobaya 64 xam dəmir və 2 kömür qoyun.
-2. 1000 blok uzağa gedin, 3 dəqiqə gözləyin, qayıdın: təxminən 18 külçə (3 dəq = 3600 tick / 200).
-3. `/fuzzy stats` son catch-up-ı göstərir.
-4. Dərhal yenidən gedib-qayıdın: əlavə yalnız həmin qısa vaxta uyğun olmalıdır.
-5. Serveri `stop` ilə dayandırıb açın: bağlı qalan vaxt da hesablanır.
+2. 1000 blok uzağa gedin, 3 dəqiqə gözləyin və qayıdın: təxminən 18 külçə olmalıdır (3600 tick / 200).
+3. `/fuzzy stats` son hesablamanı göstərir.
+4. Dərhal yenidən gedib-qayıdın: əlavə məhsul yalnız həmin qısa vaxta uyğun olmalıdır.
+5. Serveri `stop` ilə dayandırıb açın: bağlı qaldığı vaxt da hesablanır.
+
+## Töhfə
+
+Təklif və dəyişikliklərə açığıq. Pull request göndərməzdən əvvəl `./gradlew build` işə salın, o, testləri də yoxlayır.
+Diaqramları [`docs/generate_charts.py`](docs/generate_charts.py) yaradır.
 
 ## Lisenziya
 
 [MIT](LICENSE)
+
+## İstinad
+
+L. A. Zadeh, "Fuzzy sets", *Information and Control*, 8(3), 338–353, 1965.

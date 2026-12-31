@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-label="Mob sayı artdıqca tick vaxtı" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<rect width="800" height="440" rx="12" fill="#ffffff"/>
+<text x="40.0" y="40.0" fill="#191919" font-size="18" text-anchor="start" font-weight="600">Mob sayı artdıqca tick vaxtı</text>
+<text x="40.0" y="62.0" fill="#666666" font-size="13" text-anchor="start" font-weight="400">Median tick müddəti, az olması yaxşıdır</text>
+<rect x="40" y="82" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="58.0" y="92.0" fill="#666666" font-size="13" text-anchor="start" font-weight="400">Plugin sönülü</text>
+<rect x="170" y="82" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="188.0" y="92.0" fill="#666666" font-size="13" text-anchor="start" font-weight="400">Plugin aktiv</text>
+<line x1="80.0" y1="370.0" x2="690.0" y2="370.0" stroke="#c2c2c2" stroke-width="1.0" />
+<text x="70.0" y="374.0" fill="#666666" font-size="12" text-anchor="end" font-weight="400">0</text>
+<line x1="80.0" y1="307.5" x2="690.0" y2="307.5" stroke="#e7e7e7" stroke-width="1.0" />
+<text x="70.0" y="311.5" fill="#666666" font-size="12" text-anchor="end" font-weight="400">5</text>
+<line x1="80.0" y1="245.0" x2="690.0" y2="245.0" stroke="#e7e7e7" stroke-width="1.0" />
+<text x="70.0" y="249.0" fill="#666666" font-size="12" text-anchor="end" font-weight="400">10</text>
+<line x1="80.0" y1="182.5" x2="690.0" y2="182.5" stroke="#e7e7e7" stroke-width="1.0" />
+<text x="70.0" y="186.5" fill="#666666" font-size="12" text-anchor="end" font-weight="400">15</text>
+<line x1="80.0" y1="120.0" x2="690.0" y2="120.0" stroke="#e7e7e7" stroke-width="1.0" />
+<text x="70.0" y="124.0" fill="#666666" font-size="12" text-anchor="end" font-weight="400">20</text>
+<text x="80.0" y="392.0" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<text x="232.5" y="392.0" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">1000</text>
+<text x="385.0" y="392.0" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">2000</text>
+<text x="537.5" y="392.0" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">3000</text>
+<text x="690.0" y="392.0" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">4000</text>
+<text x="385.0" y="416.0" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">Oyunçudan 100 blok uzaqda yaradılan zombi sayı</text>
+<text x="70.0" y="110.0" fill="#666666" font-size="12" text-anchor="end" font-weight="400">ms</text>
+<path d="M156.2,334.6 L232.5,302.1 L385.0,251.0 L690.0,132.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="156.2" cy="334.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="232.5" cy="302.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="385.0" cy="251.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="690.0" cy="132.4" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="702.0" y="137.4" fill="#191919" font-size="14" text-anchor="start" font-weight="600">19,0 ms</text>
+<path d="M156.2,358.2 L232.5,352.5 L385.0,349.9 L690.0,339.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="156.2" cy="358.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="232.5" cy="352.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="385.0" cy="349.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="690.0" cy="339.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="702.0" y="344.6" fill="#191919" font-size="14" text-anchor="start" font-weight="600">2,4 ms</text>
+</svg>
