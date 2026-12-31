@@ -2,7 +2,6 @@
 
 **English** · [Azərbaycanca](README.az.md)
 
-[![Build](https://github.com/saidmammadovdev/fuzzy-physics-engine/actions/workflows/build.yml/badge.svg)](https://github.com/saidmammadovdev/fuzzy-physics-engine/actions/workflows/build.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![Paper 1.21.x](https://img.shields.io/badge/Paper-1.21.x-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
@@ -32,7 +31,7 @@ is a fuzzy statement, and `w` is its degree of membership.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   E["Entity"] --> D["Distance to<br/>nearest player"] --> W{"w"}
   W -->|"w = 1.0"| S["<b>Sharp</b><br/>full vanilla physics,<br/>every tick"]
   W -->|"0.2 – 0.9"| F["<b>Fuzzy</b><br/>projectile path is<br/>predicted"]

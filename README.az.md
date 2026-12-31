@@ -2,7 +2,6 @@
 
 [English](README.md) · **Azərbaycanca**
 
-[![Build](https://github.com/saidmammadovdev/fuzzy-physics-engine/actions/workflows/build.yml/badge.svg)](https://github.com/saidmammadovdev/fuzzy-physics-engine/actions/workflows/build.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![Paper 1.21.x](https://img.shields.io/badge/Paper-1.21.x-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
@@ -38,7 +37,7 @@ qeyri-səlisdir və `w` onun doğruluq dərəcəsidir.
 | `metrics/` | MSPT, atlanan tick sayı, A/B ölçülmüş qənaət, catch-up nəticələri |
 
 ```mermaid
-flowchart LR
+flowchart TB
   E["Entity"] --> D["Ən yaxın oyunçuya<br/>məsafə"] --> W{"w"}
   W -->|"w = 1.0"| S["<b>Sharp</b><br/>tam vanilla fizikası,<br/>hər tick"]
   W -->|"0.2 – 0.9"| F["<b>Fuzzy</b><br/>mərminin yolu<br/>proqnozlaşdırılır"]
